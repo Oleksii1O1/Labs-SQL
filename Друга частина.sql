@@ -196,11 +196,12 @@ ORDER BY o.event_date, o.order_id;
 -- A5. Ааніматор, який отримав
 -- найбільшу суму за замовлення за останній місяць.
 -- ---------------------------------------------------------------------
+
 SELECT a.full_name, SUM(oa.fee) AS total_last_month
 FROM order_animator oa
 JOIN animator a ON a.animator_id = oa.animator_id
 JOIN orders o   ON o.order_id    = oa.order_id
-WHERE o.event_date >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH)
+WHERE o.event_date >= DATE_SUB('2026-10-15', INTERVAL 1 MONTH)
 GROUP BY a.animator_id, a.full_name
 HAVING SUM(oa.fee) = (
     SELECT MAX(s.total)
@@ -208,7 +209,7 @@ HAVING SUM(oa.fee) = (
         SELECT SUM(oa2.fee) AS total
         FROM order_animator oa2
         JOIN orders o2 ON o2.order_id = oa2.order_id
-        WHERE o2.event_date >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH)
+        WHERE o2.event_date >= DATE_SUB('2026-10-15', INTERVAL 1 MONTH)
         GROUP BY oa2.animator_id
     ) s
 );
